@@ -182,11 +182,7 @@ function searchSimilar(string $question, $es, Client $client, $ELASTIC_INDEX): a
     $response = $es->search([
         'index' => $ELASTIC_INDEX,
         'body'  => [
-            'size' => 8, 
-
-            'collapse' => [
-                'field' => 'title.keyword'
-            ],
+            'size' => 12,
             
             // Традиционный полнотекстовый поиск (BM25)
             'query' => [
