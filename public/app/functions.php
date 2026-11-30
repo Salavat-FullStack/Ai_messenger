@@ -11,7 +11,7 @@ define('CHUNK_OVERLAP', 200);
 define('TOP_K', 8);
 
 define('ELASTIC_HOST', $_ENV['ELASTIC_HOST']);
-define('GIGACHAT_AUTH_KEY', $_ENV['GIGACHAT_AUTH_KEY']);
+// define('GIGACHAT_AUTH_KEY', $_ENV['GIGACHAT_AUTH_KEY']);
 
 use Elastic\Elasticsearch\ClientBuilder;
 use GuzzleHttp\Client;
@@ -93,34 +93,34 @@ function splitText(string $text): array
 }
 
 
-function getGigaToken(Client $client): string
-{
-    $cacheFile = sys_get_temp_dir() . '/gigachat_token.json';
+// function getGigaToken(Client $client): string
+// {
+//     $cacheFile = sys_get_temp_dir() . '/gigachat_token.json';
 
-    if (file_exists($cacheFile)) {
-        $cache = json_decode(file_get_contents($cacheFile), true);
-        // expires_at в миллисекундах, берём запас в 60 секунд
-        if (!empty($cache['access_token']) && $cache['expires_at'] / 1000 > time() + 60) {
-            return $cache['access_token'];
-        }
-    }
+//     if (file_exists($cacheFile)) {
+//         $cache = json_decode(file_get_contents($cacheFile), true);
+//         // expires_at в миллисекундах, берём запас в 60 секунд
+//         if (!empty($cache['access_token']) && $cache['expires_at'] / 1000 > time() + 60) {
+//             return $cache['access_token'];
+//         }
+//     }
 
-    $response = $client->post('https://ngw.devices.sberbank.ru:9443/api/v2/oauth', [
-        'verify' => $_ENV['GIGACHAT_CERT'],
-        'headers' => [
-            'Authorization' => 'Basic ' . $_ENV['GIGACHAT_AUTH_KEY'],
-            'RqUID'         => sprintf('%04x%04x-%04x-%04x-%04x-%04x%04x%04x',
-                mt_rand(0, 0xffff), mt_rand(0, 0xffff), mt_rand(0, 0xffff),
-                mt_rand(0, 0x0fff) | 0x4000, mt_rand(0, 0x3fff) | 0x8000,
-                mt_rand(0, 0xffff), mt_rand(0, 0xffff), mt_rand(0, 0xffff)),
-            'Content-Type'  => 'application/x-www-form-urlencoded',
-            'Accept'        => 'application/json',
-        ],
-        'form_params' => ['scope' => 'GIGACHAT_API_PERS'],
-    ]);
+//     $response = $client->post('https://ngw.devices.sberbank.ru:9443/api/v2/oauth', [
+//         'verify' => $_ENV['GIGACHAT_CERT'],
+//         'headers' => [
+//             'Authorization' => 'Basic ' . $_ENV['GIGACHAT_AUTH_KEY'],
+//             'RqUID'         => sprintf('%04x%04x-%04x-%04x-%04x-%04x%04x%04x',
+//                 mt_rand(0, 0xffff), mt_rand(0, 0xffff), mt_rand(0, 0xffff),
+//                 mt_rand(0, 0x0fff) | 0x4000, mt_rand(0, 0x3fff) | 0x8000,
+//                 mt_rand(0, 0xffff), mt_rand(0, 0xffff), mt_rand(0, 0xffff)),
+//             'Content-Type'  => 'application/x-www-form-urlencoded',
+//             'Accept'        => 'application/json',
+//         ],
+//         'form_params' => ['scope' => 'GIGACHAT_API_PERS'],
+//     ]);
 
-    $data = json_decode($response->getBody(), true);
-    file_put_contents($cacheFile, json_encode($data));
+//     $data = json_decode($response->getBody(), true);
+//     file_put_contents($cacheFile, json_encode($data));
 
-    return $data['access_token'];
-}
+//     return $data['access_token'];
+// }
