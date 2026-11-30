@@ -185,7 +185,7 @@ function searchSimilar(string $question, $es, Client $client, $ELASTIC_INDEX): a
             'size' => 8, 
 
             'collapse' => [
-                'field' => 'title.raw' // <-- МЕНЯЕМ ЗДЕСЬ (добавили .raw)
+                'field' => 'title.keyword'
             ],
             
             // Традиционный полнотекстовый поиск (BM25)
