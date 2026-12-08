@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         Ai_load.classList.remove('display_none');
 
         renderMessage('user', formatDateView(formatDate()), "", question);
-        console.log(store_messages.slice(-4));
+        console.log(store_messages.slice(6));
 
         fetch('https://chat-progress.ru/app/review.php',{
             method: "POST",
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded',()=>{
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                story: store_messages.slice(-4),
+                story: store_messages.slice(6),
                 request: question
             })
         })
