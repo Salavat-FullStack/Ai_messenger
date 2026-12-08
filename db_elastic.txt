@@ -62,7 +62,7 @@ PUT /_index_template/documents_template
         "source":        { "type": "keyword" },
         "embedding": {
           "type": "dense_vector",
-          "dims": 2560,
+          "dims": 1536,
           "index": true,
           "similarity": "cosine"
         }
@@ -71,6 +71,7 @@ PUT /_index_template/documents_template
   }
 }
 
+"dims": 1536, - в зависимоти от модели embedding
 
 PUT /documents
 PUT /documents_zvukoizol
@@ -87,7 +88,26 @@ GET /documents/_search
   }
 }
 
+запрос для получения emmbedding текста 
 
-
+ $headers = @{
+>>     "Content-Type"  = "application/json; charset=utf-8"
+>>     "Authorization" = "Bearer sk-4x36QxIgofbk7PcLyhnpPO12BzPFyHVY"
+>> }
+>> 
+>> $body = @{
+>>     model      = "openai/text-embedding-3-small"
+>>     input      = "Меня интересуют материалы для монтажа звукоизоляции"
+>>     dimensions = 1536
+>> } | ConvertTo-Json -Depth 2
+>> 
+>> $res = Invoke-RestMethod -Uri "https://api.proxyapi.ru/v1/embeddings" `
+>>                          -Method Post `
+>>                          -Headers $headers `
+>>                          -Body ([System.Text.Encoding]::UTF8.GetBytes($body))
+>> 
+>> $embedding = $res.data[0].embedding
+>> 
+>> $embedding | ConvertTo-Json -Compress | Set-Content -Path ".\embedding.json" -Encoding utf8
 
 
