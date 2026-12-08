@@ -175,46 +175,46 @@ document.addEventListener('DOMContentLoaded',()=>{
                         return url.replace(/\.html/g, '');
                     });
 
-                    // fetch('https://chat-progress.ru/app/save_message.php',{
-                    //     method: 'POST',
-                    //     headers: {
-                    //         'Authorization': 'Bearer ' + window.AiUserToken 
-                    //     },
-                    //     body: formData
-                    // })
-                    // .then(response => response.json())
-                    // .then(data =>{
-                    //     console.log(data);
-                    //     console.log(data['response']);
+                    fetch('https://chat-progress.ru/app/save_message.php',{
+                        method: 'POST',
+                        headers: {
+                            'Authorization': 'Bearer ' + window.AiUserToken 
+                        },
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data =>{
+                        console.log(data);
+                        console.log(data['response']);
 
-                    //     const formDataMaxBot = new FormData();
+                        const formDataMaxBot = new FormData();
 
-                    //     formDataMaxBot.append('messageUser', window.messageUser);
-                    //     formDataMaxBot.append('messageReview', window.messageReview);
-                    //     formDataMaxBot.append('messageAi', responseAi);
-                    //     formDataMaxBot.append('date', formatDateView(formatDate()));
-                    //     formDataMaxBot.append('selectedAssistant', window.selectedAssistant);
-                    //     formDataMaxBot.append('UserId', data['response']);
-                    //     formDataMaxBot.append('USER_DATA', JSON.stringify(USER_DATA));
-                    //     formDataMaxBot.append("url", window.location.href);
+                        formDataMaxBot.append('messageUser', window.messageUser);
+                        formDataMaxBot.append('messageReview', window.messageReview);
+                        formDataMaxBot.append('messageAi', responseAi);
+                        formDataMaxBot.append('date', formatDateView(formatDate()));
+                        formDataMaxBot.append('selectedAssistant', window.selectedAssistant);
+                        formDataMaxBot.append('UserId', data['response']);
+                        formDataMaxBot.append('USER_DATA', JSON.stringify(USER_DATA));
+                        formDataMaxBot.append("url", window.location.href);
 
-                    //     fetch('https://chat-progress.ru/app/bot_max.php',{
-                    //         method: 'POST',
-                    //         headers: {
-                    //             'Authorization': 'Bearer ' + window.AiUserToken 
-                    //         },
-                    //         body: formDataMaxBot
-                    //     })
-                    //     .then(response => response.json())
-                    //     .then(data => {
-                    //         console.log(data);
-                    //         console.log(data.status);
-                    //     })
-                    //     .catch(err => console.error(err));
-                    // })
-                    // .catch(error =>{
-                    //     console.error('Ошибка:', error);
-                    // });
+                        // fetch('https://chat-progress.ru/app/bot_max.php',{
+                        //     method: 'POST',
+                        //     headers: {
+                        //         'Authorization': 'Bearer ' + window.AiUserToken 
+                        //     },
+                        //     body: formDataMaxBot
+                        // })
+                        // .then(response => response.json())
+                        // .then(data => {
+                        //     console.log(data);
+                        //     console.log(data.status);
+                        // })
+                        // .catch(err => console.error(err));
+                    })
+                    .catch(error =>{
+                        console.error('Ошибка:', error);
+                    });
                 })
                 .catch(error => {
                     console.error('Ошибка:', error);
