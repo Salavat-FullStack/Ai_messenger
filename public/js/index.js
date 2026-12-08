@@ -107,6 +107,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         Ai_load.classList.remove('display_none');
 
         renderMessage('user', formatDateView(formatDate()), "", question);
+        console.log(store_messages);
         console.log(store_messages.slice(6));
 
         fetch('https://chat-progress.ru/app/review.php',{
