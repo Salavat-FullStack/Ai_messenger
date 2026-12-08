@@ -189,10 +189,10 @@ function searchSimilar(string $question, $es, Client $client, $ELASTIC_INDEX): a
                 'multi_match' => [ 
                     'query'  => $question,
                     // Ищем по новым полям. Заголовку даем самый высокий приоритет (^4), описанию чуть меньше (^1.5)
-                    'fields' => ['title^4', 'description^1.5', 'specification'], 
+                    'fields' => ['title', 'description', 'specification'], 
                     'type'   => 'best_fields', 
                     'operator' => 'or',
-                    'boost'  => 0.5 // Оставляем пониженный коэффициент для текста, чтобы ИИ-смысл доминировал
+                    'boost'  => 1 // Оставляем пониженный коэффициент для текста, чтобы ИИ-смысл доминировал
                 ]
             ],
             
