@@ -107,6 +107,45 @@ document.addEventListener('DOMContentLoaded',()=>{
         Ai_load.classList.remove('display_none');
 
         renderMessage('user', formatDateView(formatDate()), "", question);
+
+        fetch('https://chat-progress.ru/app/get_message.php',{
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token
+            },
+            body: JSON.stringify({
+                assistant: window.selectedAssistant
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log(data);
+
+            let lastMessage = data['response'].slice(-3);
+
+            console.log(lastMessage);
+            
+            store_messages = [];
+
+            for (let i = 0; i < lastMessage.length; i++) {
+                
+                // Добавляем сообщение пользователя (messageUser)
+                store_messages.push({
+                    role: "user",
+                    content: lastMessage[i]['messageUser']
+                });
+                
+                // Добавляем ответ ассистента (messageAi)
+                store_messages.push({
+                    role: "assistant",
+                    content: lastMessage[i]['messageAi']
+                });
+            }
+            console.log(store_messages);
+
+        });
+
         console.log(store_messages);
         console.log(store_messages.slice(-6));
 
