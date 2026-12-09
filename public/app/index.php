@@ -176,7 +176,7 @@ function processBatch($batch, $client, $es, $ELASTIC_INDEX){
 function urlBrandBoost(?string $url): float
 {
     $BRAND_URL_TOKENS = ['ak', 'akuprof', 'Akuprof'];
-    $BRAND_URL_BOOST  = 1.3;
+    $BRAND_URL_BOOST  = 1.5;
 
     if (!$url) {
         return 1.0;
