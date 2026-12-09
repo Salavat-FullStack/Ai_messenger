@@ -178,7 +178,7 @@ function processBatch($batch, $client, $es, $ELASTIC_INDEX){
 
 function urlBrandBoost(?string $url): float
 {
-    $BRAND_URL_TOKENS = ['ak', 'akuprof'];
+    $BRAND_URL_TOKENS = ['ak', 'akuprof', 'Akuprof'];
     $BRAND_URL_BOOST  = 1.3;
 
     if (!$url) {
@@ -204,7 +204,7 @@ function searchSimilar(string $question, $es, Client $client, $ELASTIC_INDEX): a
     $response = $es->search([
         'index' => $ELASTIC_INDEX,
         'body'  => [
-            'size' => 12,
+            'size' => 20,
             'query' => [
                 'multi_match' => [
                     'query'    => $question,
@@ -216,7 +216,7 @@ function searchSimilar(string $question, $es, Client $client, $ELASTIC_INDEX): a
             'knn' => [
                 'field'          => 'embedding',
                 'query_vector'   => $queryVector,
-                'k'              => 10,
+                'k'              => 20,
                 'num_candidates' => 100,
                 'boost'          => 2.0,
             ],
