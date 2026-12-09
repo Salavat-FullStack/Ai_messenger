@@ -144,18 +144,13 @@ document.addEventListener('DOMContentLoaded',()=>{
             }
             console.log(store_messages);
 
-        });
-
-        console.log(store_messages);
-        console.log(store_messages.slice(-6));
-
-        fetch('https://chat-progress.ru/app/review.php',{
+                    fetch('https://chat-progress.ru/app/review.php',{
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                story: store_messages.slice(-6),
+                story: store_messages,
                 request: question
             })
         })
@@ -270,6 +265,9 @@ document.addEventListener('DOMContentLoaded',()=>{
             Ai_load.classList.add('display_none');
             alert('Что-то пошло не так :(');
         })
+
+        });
+
     }
     }
 
