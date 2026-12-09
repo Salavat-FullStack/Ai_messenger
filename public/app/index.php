@@ -174,11 +174,13 @@ function processBatch($batch, $client, $es, $ELASTIC_INDEX){
         }
     }
 }
-const BRAND_URL_TOKENS = ['ak', 'akuprof'];
-const BRAND_URL_BOOST  = 1.3;
+
 
 function urlBrandBoost(?string $url): float
 {
+    $BRAND_URL_TOKENS = ['ak', 'akuprof'];
+    $BRAND_URL_BOOST  = 1.3;
+
     if (!$url) {
         return 1.0;
     }
@@ -191,7 +193,7 @@ function urlBrandBoost(?string $url): float
     $tokens = preg_split('/[^a-z0-9]+/', $slug, -1, PREG_SPLIT_NO_EMPTY);
 
     // Совпадение только по целому токену, поэтому "akustik" или "plaka" не сработают
-    return array_intersect($tokens, BRAND_URL_TOKENS) ? BRAND_URL_BOOST : 1.0;
+    return array_intersect($tokens, $BRAND_URL_TOKENS) ? $BRAND_URL_BOOST : 1.0;
 }
 
 function searchSimilar(string $question, $es, Client $client, $ELASTIC_INDEX): array
