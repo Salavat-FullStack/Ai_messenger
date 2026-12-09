@@ -144,127 +144,127 @@ document.addEventListener('DOMContentLoaded',()=>{
             }
             console.log(store_messages);
 
-                    fetch('https://chat-progress.ru/app/review.php',{
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                story: store_messages,
-                request: question
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log(data);
-            console.log(data['response']);
-            messageReview = data['response'];
-            fetch('https://chat-progress.ru/app/index.php', {
-                method: 'POST',
+            fetch('https://chat-progress.ru/app/review.php',{
+                method: "POST",
                 headers: {
-                    'Content-Type': 'application/json'
+                    "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
                     story: store_messages,
-                    question: messageReview
+                    request: question
                 })
             })
             .then(response => response.json())
             .then(data => {
                 console.log(data);
-                console.log('Ответ сервера:', data['responseAi']);
-                console.log('контекст', data['docs']);
-
-                // AiResponse = data['responseAi'].replace(
-                //     /(https?:\/\/[^\s)]+)/g, 
-                //     '<a href="$1" target="_blank">$1</a>' 
-                // );
-
-                AiResponse = addTagA(data['responseAi']);
-
-                loadingGenerate('delete');
-
-                Ai_send_message.classList.remove('display_none');
-                Ai_load.classList.add('display_none');
-
-                renderMessage('Ai', formatDateView(formatDate()), "", AiResponse);
-
-                console.log(window.USER_DATA);
-                console.log(window.messageUser);
-                console.log(window.messageReview);
-                console.log(data['responseAi']);
-                console.log(formatDate());
-                console.log(window.selectedAssistant);
-
-                const formData = new FormData();
-
-                formData.append('messageUser', window.messageUser);
-                formData.append('messageReview', window.messageReview);
-                formData.append('messageAi', AiResponse);
-                formData.append('date', formatDate());
-                formData.append('selectedAssistant', window.selectedAssistant);
-                formData.append('USER_DATA', JSON.stringify(USER_DATA));
-
-                    responseAi =  data['responseAi'].replace(/https?:\/\/\S+/g, url => {
-                        return url.replace(/\.html/g, '');
-                    });
-
-                    fetch('https://chat-progress.ru/app/save_message.php',{
-                        method: 'POST',
-                        headers: {
-                            'Authorization': 'Bearer ' + window.AiUserToken 
-                        },
-                        body: formData
+                console.log(data['response']);
+                messageReview = data['response'];
+                fetch('https://chat-progress.ru/app/index.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        story: store_messages,
+                        question: messageReview
                     })
-                    .then(response => response.json())
-                    .then(data =>{
-                        console.log(data);
-                        console.log(data['response']);
-
-                        const formDataMaxBot = new FormData();
-
-                        formDataMaxBot.append('messageUser', window.messageUser);
-                        formDataMaxBot.append('messageReview', window.messageReview);
-                        formDataMaxBot.append('messageAi', responseAi);
-                        formDataMaxBot.append('date', formatDateView(formatDate()));
-                        formDataMaxBot.append('selectedAssistant', window.selectedAssistant);
-                        formDataMaxBot.append('UserId', data['response']);
-                        formDataMaxBot.append('USER_DATA', JSON.stringify(USER_DATA));
-                        formDataMaxBot.append("url", window.location.href);
-
-                        // fetch('https://chat-progress.ru/app/bot_max.php',{
-                        //     method: 'POST',
-                        //     headers: {
-                        //         'Authorization': 'Bearer ' + window.AiUserToken 
-                        //     },
-                        //     body: formDataMaxBot
-                        // })
-                        // .then(response => response.json())
-                        // .then(data => {
-                        //     console.log(data);
-                        //     console.log(data.status);
-                        // })
-                        // .catch(err => console.error(err));
-                    })
-                    .catch(error =>{
-                        console.error('Ошибка:', error);
-                    });
                 })
-                .catch(error => {
-                    console.error('Ошибка:', error);
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    console.log('Ответ сервера:', data['responseAi']);
+                    console.log('контекст', data['docs']);
+
+                    // AiResponse = data['responseAi'].replace(
+                    //     /(https?:\/\/[^\s)]+)/g, 
+                    //     '<a href="$1" target="_blank">$1</a>' 
+                    // );
+
+                    AiResponse = addTagA(data['responseAi']);
+
                     loadingGenerate('delete');
+
                     Ai_send_message.classList.remove('display_none');
                     Ai_load.classList.add('display_none');
-                    alert('Что-то пошло не так :(');
-            });
-        })
-        .catch(error => {
-            console.error(error);
-            loadingGenerate('delete');
-            Ai_send_message.classList.remove('display_none');
-            Ai_load.classList.add('display_none');
-            alert('Что-то пошло не так :(');
-        })
+
+                    renderMessage('Ai', formatDateView(formatDate()), "", AiResponse);
+
+                    console.log(window.USER_DATA);
+                    console.log(window.messageUser);
+                    console.log(window.messageReview);
+                    console.log(data['responseAi']);
+                    console.log(formatDate());
+                    console.log(window.selectedAssistant);
+
+                    const formData = new FormData();
+
+                    formData.append('messageUser', window.messageUser);
+                    formData.append('messageReview', window.messageReview);
+                    formData.append('messageAi', AiResponse);
+                    formData.append('date', formatDate());
+                    formData.append('selectedAssistant', window.selectedAssistant);
+                    formData.append('USER_DATA', JSON.stringify(USER_DATA));
+
+                        responseAi =  data['responseAi'].replace(/https?:\/\/\S+/g, url => {
+                            return url.replace(/\.html/g, '');
+                        });
+
+                        fetch('https://chat-progress.ru/app/save_message.php',{
+                            method: 'POST',
+                            headers: {
+                                'Authorization': 'Bearer ' + window.AiUserToken 
+                            },
+                            body: formData
+                        })
+                        .then(response => response.json())
+                        .then(data =>{
+                            console.log(data);
+                            console.log(data['response']);
+
+                            const formDataMaxBot = new FormData();
+
+                            formDataMaxBot.append('messageUser', window.messageUser);
+                            formDataMaxBot.append('messageReview', window.messageReview);
+                            formDataMaxBot.append('messageAi', responseAi);
+                            formDataMaxBot.append('date', formatDateView(formatDate()));
+                            formDataMaxBot.append('selectedAssistant', window.selectedAssistant);
+                            formDataMaxBot.append('UserId', data['response']);
+                            formDataMaxBot.append('USER_DATA', JSON.stringify(USER_DATA));
+                            formDataMaxBot.append("url", window.location.href);
+
+                            // fetch('https://chat-progress.ru/app/bot_max.php',{
+                            //     method: 'POST',
+                            //     headers: {
+                            //         'Authorization': 'Bearer ' + window.AiUserToken 
+                            //     },
+                            //     body: formDataMaxBot
+                            // })
+                            // .then(response => response.json())
+                            // .then(data => {
+                            //     console.log(data);
+                            //     console.log(data.status);
+                            // })
+                            // .catch(err => console.error(err));
+                        })
+                        .catch(error =>{
+                            console.error('Ошибка:', error);
+                        });
+                    })
+                    .catch(error => {
+                        console.error('Ошибка:', error);
+                        loadingGenerate('delete');
+                        Ai_send_message.classList.remove('display_none');
+                        Ai_load.classList.add('display_none');
+                        alert('Что-то пошло не так :(');
+                });
+            })
+            .catch(error => {
+                console.error(error);
+                loadingGenerate('delete');
+                Ai_send_message.classList.remove('display_none');
+                Ai_load.classList.add('display_none');
+                alert('Что-то пошло не так :(');
+            })
 
         });
 

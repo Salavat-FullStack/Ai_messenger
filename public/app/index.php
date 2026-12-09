@@ -174,42 +174,64 @@ function processBatch($batch, $client, $es, $ELASTIC_INDEX){
         }
     }
 }
+const BRAND_URL_TOKENS = ['ak', 'akuprof'];
+const BRAND_URL_BOOST  = 1.3;
+
+function urlBrandBoost(?string $url): float
+{
+    if (!$url) {
+        return 1.0;
+    }
+
+    // Берём только путь, домен akuprof.ru не учитываем
+    $path = strtolower((string) parse_url($url, PHP_URL_PATH));
+    $slug = preg_replace('/\.html?$/', '', $path);
+
+    // kley-akuprof-8 -> [kley, akuprof, 8]; ak-vent-20-poperechniy -> [ak, vent, 20, poperechniy]
+    $tokens = preg_split('/[^a-z0-9]+/', $slug, -1, PREG_SPLIT_NO_EMPTY);
+
+    // Совпадение только по целому токену, поэтому "akustik" или "plaka" не сработают
+    return array_intersect($tokens, BRAND_URL_TOKENS) ? BRAND_URL_BOOST : 1.0;
+}
+
 function searchSimilar(string $question, $es, Client $client, $ELASTIC_INDEX): array
 {
-    // 1. Получаем ИИ-вектор от OpenAI
     $embeddingResponse = getEmbedding($question, $client);
     $queryVector = $embeddingResponse[0]['embedding'];
 
-    // 2. Выполняем гибридный поиск в Elasticsearch
     $response = $es->search([
         'index' => $ELASTIC_INDEX,
         'body'  => [
             'size' => 12,
-            
-            // Традиционный полнотекстовый поиск (BM25)
             'query' => [
-                'multi_match' => [ 
-                    'query'  => $question,
-                    // Ищем по новым полям. Заголовку даем самый высокий приоритет (^4), описанию чуть меньше (^1.5)
-                    'fields' => ['title', 'description', 'specification'], 
-                    'type'   => 'best_fields', 
+                'multi_match' => [
+                    'query'    => $question,
+                    'fields'   => ['title^1.2', 'description', 'specification'],
+                    'type'     => 'best_fields',
                     'operator' => 'or',
-                    'boost'  => 1 // Оставляем пониженный коэффициент для текста, чтобы ИИ-смысл доминировал
-                ]
+                ],
             ],
-            
-            // Векторный поиск (Поиск по смыслу нейросети)
             'knn' => [
                 'field'          => 'embedding',
                 'query_vector'   => $queryVector,
                 'k'              => 10,
                 'num_candidates' => 100,
-                'boost'          => 2.0 // Приоритет отдаем вектору
-            ]
-        ]
+                'boost'          => 2.0,
+            ],
+        ],
     ]);
 
-    return $response['hits']['hits'];
+    $hits = $response['hits']['hits'];
+
+    // Буст бренда по URL, затем пересортировка
+    foreach ($hits as &$hit) {
+        $hit['_final_score'] = $hit['_score'] * urlBrandBoost($hit['_source']['url'] ?? null);
+    }
+    unset($hit);
+
+    usort($hits, fn($a, $b) => $b['_final_score'] <=> $a['_final_score']);
+
+    return array_slice($hits, 0, 12);
 }
 // searchSimilar - преобразование запроса клиента в embedding и поиск в elastic наиболее подходящих 3 чанков 
 function askGPT(array $prompt, Client $client)
