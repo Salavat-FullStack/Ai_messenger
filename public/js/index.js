@@ -232,19 +232,19 @@ document.addEventListener('DOMContentLoaded',()=>{
                             formDataMaxBot.append('USER_DATA', JSON.stringify(USER_DATA));
                             formDataMaxBot.append("url", window.location.href);
 
-                            // fetch('https://chat-progress.ru/app/bot_max.php',{
-                            //     method: 'POST',
-                            //     headers: {
-                            //         'Authorization': 'Bearer ' + window.AiUserToken 
-                            //     },
-                            //     body: formDataMaxBot
-                            // })
-                            // .then(response => response.json())
-                            // .then(data => {
-                            //     console.log(data);
-                            //     console.log(data.status);
-                            // })
-                            // .catch(err => console.error(err));
+                            fetch('https://chat-progress.ru/app/bot_max.php',{
+                                method: 'POST',
+                                headers: {
+                                    'Authorization': 'Bearer ' + window.AiUserToken 
+                                },
+                                body: formDataMaxBot
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+                                console.log(data);
+                                console.log(data.status);
+                            })
+                            .catch(err => console.error(err));
                         })
                         .catch(error =>{
                             console.error('Ошибка:', error);
