@@ -201,7 +201,7 @@ function searchSimilar(string $question, $es, Client $client, $ELASTIC_INDEX): a
     $response = $es->search([
         'index' => $ELASTIC_INDEX,
         'body'  => [
-            'size' => 20,
+            'size' => 30,
             'query' => [
                 'multi_match' => [
                     'query'    => $question,
@@ -213,7 +213,7 @@ function searchSimilar(string $question, $es, Client $client, $ELASTIC_INDEX): a
             'knn' => [
                 'field'          => 'embedding',
                 'query_vector'   => $queryVector,
-                'k'              => 20,
+                'k'              => 25,
                 'num_candidates' => 100,
                 'boost'          => 2.0,
             ],
