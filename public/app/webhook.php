@@ -118,7 +118,7 @@ if (!empty($json['message']) && !empty($json['message']['link'])) {
         sendMessage('сообщение не имеет id документа', $userId);
     }
 }else{
-    sendMessage($json['message']['body']['text'] . "test", $json['message']['sender']['user_id']);
+    sendMessage('Чтобы отправить ответ пользователю, нажмите на его вопрос ПКМ, в появившейся панели выберите "Ответить" и напишите текст!', $json['message']['sender']['user_id']);
 }
 
 // обязательно возвращаем 200 OK
