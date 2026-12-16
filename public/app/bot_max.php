@@ -334,7 +334,7 @@ function sendMessage($message, $user_id, $filePath = null, $mimeType = null) {
 
         // обычное сообщение
         $data = [
-            "text" => $message,
+            "text" => $message . " !test",
             "format" => "html"
         ];
     }
