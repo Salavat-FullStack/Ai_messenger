@@ -291,3 +291,15 @@
 #Ai_modal_open_btn.no-after-bg_stroytovary::after {
     background: #164449;
 }
+
+
+@media (max-width: 1000px){
+    #Ai_modal_open_btn.no-after-bg_izomaxx{
+        left: 25px;
+        bottom: 95px;
+    }
+    .reminder_message_ai_izomaxx{
+        left: 20px;
+        margin-bottom: 70px;
+    }
+}
