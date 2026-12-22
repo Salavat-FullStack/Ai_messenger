@@ -274,8 +274,14 @@
 
 #Ai_modal_open_btn.no-after-bg_izomaxx::after {
     background: rgb(94 94 94);
+}
+#Ai_modal_open_btn.no-after-bg_izomaxx{
     right: 80px;
     bottom: 20px;
+}
+.reminder_message_ai_izomaxx{
+    right: 50px;
+    bottom: 105px;
 }
 .reminder_message_ai.hide-after::after {
     display: none !important;
