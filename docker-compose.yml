@@ -45,7 +45,7 @@ services:
     environment:
       - discovery.type=single-node
       - xpack.security.enabled=true
-      - ES_JAVA_OPTS=-Xms1536m -Xmx1536m
+      - ES_JAVA_OPTS=-Xms1gb -Xmx1gb
       - ELASTIC_PASSWORD=20212509
       # - ES_JAVA_OPTS=-Xms256m -Xmx256m
     volumes:
