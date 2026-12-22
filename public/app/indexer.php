@@ -2,7 +2,7 @@
 
 require_once "functions.php";
 
-define('DATA_DIR', __DIR__ . '/../dataText/my_parsed_products_izomaxx');
+define('DATA_DIR', __DIR__ . '/../dataText/stroytovary_dop');
 define('MAX_CHAR_LIMIT', 4000); // Лимит на каждое текстовое поле по отдельности
 
 $client = generatClient("client"); 
