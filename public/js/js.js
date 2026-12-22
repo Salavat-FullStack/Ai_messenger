@@ -355,7 +355,7 @@ if(typeof AiChatDomain !== "undefined"){
 
         document.querySelector('.instructions_nav').style.background = "rgb(94 94 94)";
 
-        document.querySelector('.reminder_message_ai_active').classList.add("reminder_message_ai_izomaxx");
+        document.querySelector('.reminder_message_ai').classList.add('reminder_message_ai_izomaxx');
 
 
         document.getElementById('Ai_company_number_p').textContent = "* ИИ-ассистент — не знает о наличии товара. Если вам нужно уточнить наличие, пожалуйста, обратитесь к менеджерам, по номеру +7(977) 393-90-30 или +7(495) 923-68-53";
