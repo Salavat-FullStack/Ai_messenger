@@ -274,6 +274,8 @@
 
 #Ai_modal_open_btn.no-after-bg_izomaxx::after {
     background: rgb(94 94 94);
+    right: 80px;
+    bottom: 20px;
 }
 .reminder_message_ai.hide-after::after {
     display: none !important;
