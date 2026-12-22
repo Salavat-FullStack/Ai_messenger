@@ -2,19 +2,20 @@
 $allowed_origins = [
     'https://localhost.akuprof.ru',
     'https://akuprof.ru',
-    "https://zvukoizolyatsiya.com",
-    "https://izomaxx.ru",
-    "https://stroytovary.com"
+    'https://zvukoizolyatsiya.com',
+    'https://izomaxx.ru',
+    'https://stroytovary.com',
 ];
 
-if (isset($_SERVER['HTTP_ORIGIN']) && in_array($_SERVER['HTTP_ORIGIN'], $allowed_origins)) {
-    header("Access-Control-Allow-Origin: " . $_SERVER['HTTP_ORIGIN']);
+if (isset($_SERVER['HTTP_ORIGIN']) && in_array($_SERVER['HTTP_ORIGIN'], $allowed_origins, true)) {
+    header('Access-Control-Allow-Origin: ' . $_SERVER['HTTP_ORIGIN']);
+    header('Vary: Origin');
 }
 
-header("Access-Control-Allow-Credentials: true");
-header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
-header("Access-Control-Allow-Headers: Content-Type, Authorization"); // Важно: Authorization разрешен
-header("Content-Type: application/json");
+header('Access-Control-Allow-Credentials: true');
+header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Authorization');
+header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
@@ -28,52 +29,49 @@ $dotenv->load();
 
 define('COOKIE_GENERATE_KEY', $_ENV['COOKIE_GENERATE_KEY']);
 
-// Функция ТЕПЕРЬ НЕ СТАВИТ КУКУ, а возвращает готовую строку токена
-function generateUserToken($secret) {
-    // 1. Создаём уникальный id
+function generateUserToken(string $secret): string
+{
     $id = bin2hex(random_bytes(16));
-
-    // 2. Делаем подпись
     $signature = hash_hmac('sha256', $id, $secret);
-
-    // 3. Соединяем в одну строку и возвращаем
     return $id . ':' . $signature;
 }
 
-// Пытаемся получить токен из заголовков (если фронтенд его прислал)
-$headers = getallheaders();
-$authHeader = $headers['Authorization'] ?? $headers['authorization'] ?? '';
-
-// Если заголовка нет — генерируем НОВЫЙ токен и отдаем фронтенду
-if (empty($authHeader) || strpos($authHeader, 'Bearer ') !== 0) {
+function sendNewToken(string $comment): void
+{
     $newToken = generateUserToken(COOKIE_GENERATE_KEY);
-    
     echo json_encode([
-        "status" => "authorized",
-        "comment" => "Токен создан!",
-        "token" => $newToken // Передаем токен фронтенду для сохранения
-    ]);
+        'status'  => 'authorized',
+        'comment' => $comment,
+        'token'   => $newToken,
+    ], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-// Если заголовок пришел, валидируем его, как и раньше
-$cleanToken = substr($authHeader, 7); // Отрезаем "Bearer "
+$headers = getallheaders();
+$authHeader = $headers['Authorization'] ?? $headers['authorization'] ?? '';
 
-if (strpos($cleanToken, ':') === false) {
-    http_response_code(400);
-    exit(json_encode(["error" => "Malformed token"]));
+// 1. Заголовка нет или он не Bearer — выдаём новый токен
+if ($authHeader === '' || strpos($authHeader, 'Bearer ') !== 0) {
+    sendNewToken('Токен создан!');
 }
 
-list($userId, $token) = explode(":", $cleanToken);
+$cleanToken = substr($authHeader, 7);
+
+// 2. Битый формат — вместо 400 выдаём новый токен
+if (strpos($cleanToken, ':') === false) {
+    sendNewToken('Токен был повреждён и пересоздан!');
+}
+
+// 3. Подпись не совпала (например, после смены ключа) — вместо 403 выдаём новый токен
+[$userId, $token] = explode(':', $cleanToken, 2);
 $expected = hash_hmac('sha256', $userId, COOKIE_GENERATE_KEY);
 
 if (!hash_equals($expected, $token)) {
-    http_response_code(403);
-    exit(json_encode(["error" => "Invalid token"]));
+    sendNewToken('Старый токен недействителен, выдан новый!');
 }
 
-// Если токен валидный, просто подтверждаем статус
+// 4. Токен валиден
 echo json_encode([
-    "status" => "authorized",
-    "comment" => "Токен ранее был создан и он валиден!"
-]);
+    'status'  => 'authorized',
+    'comment' => 'Токен ранее был создан и он валиден!',
+], JSON_UNESCAPED_UNICODE);
