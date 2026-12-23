@@ -303,3 +303,17 @@
         margin-bottom: 70px;
     }
 }
+
+@media (max-width: 380px){
+    #Ai_modal_open_btn.no-after-bg_izomaxx{
+        bottom: 90px !important;
+    }
+    .reminder_message_ai_izomaxx{
+        margin-bottom: 60px;
+    }
+    .reminder_message_ai_izomaxx.is-shifted::after {
+        left: 15%;
+    }
+}
+
+
