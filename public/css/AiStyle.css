@@ -309,7 +309,8 @@
 
 @media (max-width: 380px){
     #Ai_modal_open_btn.no-after-bg_izomaxx{
-        bottom: 90px !important;
+        bottom: 95px !important;
+        left: 26px;
     }
     .reminder_message_ai_izomaxx{
         margin-bottom: 60px;
