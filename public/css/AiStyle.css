@@ -302,6 +302,9 @@
         left: 20px;
         margin-bottom: 70px;
     }
+    .reminder_message_ai_izomaxx.is-shifted::after {
+        left: 15%;
+    }
 }
 
 @media (max-width: 380px){
