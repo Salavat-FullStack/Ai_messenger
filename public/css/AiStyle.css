@@ -311,6 +311,7 @@
     #Ai_modal_open_btn.no-after-bg_izomaxx{
         bottom: 95px !important;
         left: 26px;
+        z-index: 10;
     }
     .reminder_message_ai_izomaxx{
         margin-bottom: 60px;
